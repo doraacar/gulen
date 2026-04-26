@@ -14,6 +14,7 @@ export default function ProductForm({ product, onClose, onSuccess }: ProductForm
     name: '',
     price: '',
     weight: '500g',
+    flavor: 'strawberry' as Product['flavor'],
     description: '',
     in_stock: true,
     image: '',
@@ -28,6 +29,7 @@ export default function ProductForm({ product, onClose, onSuccess }: ProductForm
         name: product.name,
         price: product.price.toString(),
         weight: product.weight,
+        flavor: product.flavor,
         description: product.description || '',
         in_stock: product.in_stock,
         image: product.image || '',
@@ -69,12 +71,21 @@ export default function ProductForm({ product, onClose, onSuccess }: ProductForm
         throw new Error('Geçerli bir fiyat giriniz');
       }
 
+      const flavorColors: Record<Product['flavor'], string> = {
+        strawberry: '#DC2626',
+        apricot: '#EA580C',
+        cherry: '#BE123C',
+        fig: '#7C2D12',
+        blackberry: '#581C87',
+        quince: '#CA8A04',
+      };
+
       const productData = {
         name: formData.name.trim(),
         price: parseFloat(formData.price),
         weight: formData.weight.trim(),
-        flavor: 'strawberry' as Product['flavor'],
-        color: '#DC2626',
+        flavor: formData.flavor,
+        color: flavorColors[formData.flavor],
         description: formData.description.trim() || undefined,
         in_stock: formData.in_stock,
         image: formData.image || undefined,
@@ -198,6 +209,25 @@ export default function ProductForm({ product, onClose, onSuccess }: ProductForm
                 required
               />
             </div>
+          </div>
+
+          <div>
+            <label htmlFor="flavor" className="block text-sm font-medium text-gray-700 mb-2">
+              Reçel Türü
+            </label>
+            <select
+              id="flavor"
+              value={formData.flavor}
+              onChange={(e) => setFormData({ ...formData, flavor: e.target.value as Product['flavor'] })}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
+            >
+              <option value="strawberry">Çilek</option>
+              <option value="apricot">Kayısı</option>
+              <option value="cherry">Vişne</option>
+              <option value="fig">İncir</option>
+              <option value="blackberry">Böğürtlen</option>
+              <option value="quince">Ayva</option>
+            </select>
           </div>
 
           <div>

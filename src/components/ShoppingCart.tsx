@@ -1,5 +1,5 @@
 import { X, Plus, Minus, ShoppingBag } from 'lucide-react';
-import { Product } from '../data/products';
+import { Product } from '../contexts/ProductContext';
 import JamIllustration from './JamIllustrations';
 
 export interface CartItem extends Product {
